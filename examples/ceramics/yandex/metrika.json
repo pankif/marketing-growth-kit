@@ -1,0 +1,35 @@
+{
+  "query": {
+    "ids": [123],
+    "timezone": "+03:00",
+    "date1": "2026-03-10",
+    "date2": "2026-03-11",
+    "dimensions": ["ym:s:startURLDomain", "ym:s:startURLPath", "ym:s:lastSearchEngineRoot"],
+    "metrics": ["ym:s:visits", "ym:s:goal25visits"],
+    "filters": "ym:s:lastTrafficSource=='organic'",
+    "sort": ["-ym:s:visits"],
+    "offset": 1,
+    "limit": 100
+  },
+  "data": [
+    {
+      "dimensions": [{"name": "studio.example"}, {"name": "/workshops/wheel"}, {"name": "Яндекс"}],
+      "metrics": [20, 3]
+    },
+    {
+      "dimensions": [{"name": "studio.example"}, {"name": "/workshops/wheel"}, {"name": "Google"}],
+      "metrics": [8, 2]
+    },
+    {
+      "dimensions": [{"name": "booking.studio.example"}, {"name": "/workshops/wheel"}, {"name": "Яндекс"}],
+      "metrics": [5, 1]
+    }
+  ],
+  "total_rows": 3,
+  "total_rows_rounded": false,
+  "contains_sensitive_data": false,
+  "sampled": false,
+  "sample_share": 1,
+  "data_lag": 0,
+  "totals": [33, 6]
+}

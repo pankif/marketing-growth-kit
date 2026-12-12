@@ -1,0 +1,19 @@
+{
+  "count": 1,
+  "text_indicator_to_statistics": [
+    {
+      "text_indicator": {"type": "URL", "value": "https://studio.example/workshops/wheel"},
+      "popular_complementary_indicator": {"type": "QUERY", "value": "мастер класс на гончарном круге"},
+      "statistics": [
+        {"date": "2026-03-10", "field": "IMPRESSIONS", "value": 300},
+        {"date": "2026-03-10", "field": "CLICKS", "value": 15},
+        {"date": "2026-03-10", "field": "POSITION", "value": 4.7},
+        {"date": "2026-03-10", "field": "CTR", "value": 5},
+        {"date": "2026-03-11", "field": "IMPRESSIONS", "value": 100},
+        {"date": "2026-03-11", "field": "CLICKS", "value": 10},
+        {"date": "2026-03-11", "field": "POSITION", "value": 4.2},
+        {"date": "2026-03-11", "field": "CTR", "value": 10}
+      ]
+    }
+  ]
+}
