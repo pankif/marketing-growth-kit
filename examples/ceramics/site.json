@@ -1,0 +1,10 @@
+{
+  "start_url": "https://studio.example/",
+  "pages": [
+    {"url": "https://studio.example/", "status": 200, "content_type": "text/html", "html": "site/home.html"},
+    {"url": "https://studio.example/workshops/wheel", "status": 200, "html": "workshop.html", "x_robots_tag": ["max-image-preview:large"]},
+    {"url": "https://studio.example/care", "status": 404},
+    {"url": "https://studio.example/visit", "status": 301, "location": "/contacts"},
+    {"url": "https://studio.example/contacts", "status": 200, "html": "site/contacts.html"}
+  ]
+}

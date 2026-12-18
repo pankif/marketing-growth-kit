@@ -1,0 +1,3 @@
+interface:
+  display_name: "Google Search Console"
+  short_description: "Проверить видимость в Google и статус индексирования URL"

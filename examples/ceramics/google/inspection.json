@@ -1,0 +1,14 @@
+{
+  "inspectionResult": {
+    "indexStatusResult": {
+      "verdict": "FAIL",
+      "coverageState": "Excluded by ‘noindex’ tag",
+      "robotsTxtState": "ALLOWED",
+      "indexingState": "BLOCKED_BY_META_TAG",
+      "lastCrawlTime": "2026-07-14T06:35:12Z",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://studio.example/workshops/wheel",
+      "crawledAs": "MOBILE"
+    }
+  }
+}

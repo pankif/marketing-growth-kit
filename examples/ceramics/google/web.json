@@ -1,0 +1,14 @@
+{
+  "responseAggregationType": "byPage",
+  "rows": [
+    {
+      "keys": [
+        "https://studio.example/workshops/wheel"
+      ],
+      "impressions": 500,
+      "clicks": 35,
+      "ctr": 0.07,
+      "position": 6.4
+    }
+  ]
+}

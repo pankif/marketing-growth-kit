@@ -1,0 +1,14 @@
+{
+  "lighthouseResult": {
+    "finalUrl": "https://studio.example/workshops/wheel",
+    "fetchTime": "2026-07-14T09:00:00Z",
+    "configSettings": {"formFactor": "mobile"},
+    "categories": {"performance": {"score": 0.84}},
+    "audits": {
+      "largest-contentful-paint": {"numericValue": 2800},
+      "cumulative-layout-shift": {"numericValue": 0.06},
+      "total-blocking-time": {"numericValue": 115},
+      "first-contentful-paint": {"numericValue": 1200}
+    }
+  }
+}

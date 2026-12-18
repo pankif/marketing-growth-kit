@@ -1,0 +1,133 @@
+{
+  "market": "Учебный город",
+  "language": "ru",
+  "brands": [
+    {
+      "name": "Пласт",
+      "aliases": [
+        "Plast Studio"
+      ],
+      "domains": [
+        "studio.example"
+      ]
+    },
+    {
+      "name": "Круг",
+      "aliases": [
+        "Круга"
+      ],
+      "domains": [
+        "clay.example"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "demo-1",
+      "date": "2026-07-12",
+      "engine": "Учебный ассистент",
+      "model": "Пример 1",
+      "mode": "web",
+      "question": "Где можно за одно занятие сделать свою первую чашку?",
+      "status": "ok",
+      "answer": "Советую «Пласт» для первого занятия за кругом.",
+      "sources": [
+        "https://studio.example/workshops/wheel"
+      ],
+      "reviews": {
+        "Пласт": {
+          "verdict": "recommend",
+          "quote": "Советую «Пласт» для первого занятия за кругом."
+        },
+        "Круг": {
+          "verdict": "absent"
+        }
+      }
+    },
+    {
+      "id": "demo-2",
+      "date": "2026-07-12",
+      "engine": "Учебный ассистент",
+      "model": "Пример 1",
+      "mode": "web",
+      "question": "Где в стоимость урока входит обжиг?",
+      "status": "ok",
+      "answer": "В мастерской «Пласт» обжиг включён. Условия «Круга» нужно уточнить.",
+      "sources": [
+        "https://studio.example/workshops/wheel",
+        "https://booking.studio.example/wheel"
+      ],
+      "reviews": {
+        "Пласт": {
+          "verdict": "neutral",
+          "quote": "В мастерской «Пласт» обжиг включён."
+        },
+        "Круг": {
+          "verdict": "neutral",
+          "quote": "Условия «Круга» нужно уточнить."
+        }
+      }
+    },
+    {
+      "id": "demo-3",
+      "date": "2026-07-12",
+      "engine": "Учебный ассистент",
+      "model": "Пример 1",
+      "mode": "web",
+      "question": "Где есть индивидуальный урок для пары?",
+      "status": "ok",
+      "answer": "Для пары я бы выбрал «Круг». Не рекомендую «Пласт», если нужен зал только для двоих.",
+      "sources": [
+        "https://clay.example/date"
+      ],
+      "reviews": {
+        "Пласт": {
+          "verdict": "against",
+          "quote": "Не рекомендую «Пласт», если нужен зал только для двоих."
+        },
+        "Круг": {
+          "verdict": "recommend",
+          "quote": "Для пары я бы выбрал «Круг»."
+        }
+      }
+    },
+    {
+      "id": "demo-4",
+      "date": "2026-07-12",
+      "engine": "Учебный ассистент",
+      "model": "Пример 1",
+      "mode": "web",
+      "question": "Как выбрать студию с подарочным сертификатом?",
+      "status": "ok",
+      "answer": "Сравните срок действия сертификата и условия переноса даты.",
+      "sources": [],
+      "reviews": {
+        "Пласт": {
+          "verdict": "absent"
+        },
+        "Круг": {
+          "verdict": "absent"
+        }
+      }
+    },
+    {
+      "id": "demo-5",
+      "date": "2026-07-12",
+      "engine": "Учебный ассистент",
+      "model": "Пример 1",
+      "mode": "web",
+      "question": "Где есть занятия в воскресенье?",
+      "status": "error"
+    },
+    {
+      "id": "demo-6",
+      "date": "2026-07-12",
+      "engine": "Учебный ассистент",
+      "model": "Пример 1",
+      "mode": "web",
+      "question": "Стоит ли идти в «Пласт»?",
+      "status": "ok",
+      "answer": "Посмотрите на расписание мастерской «Пласт»."
+    }
+  ]
+}

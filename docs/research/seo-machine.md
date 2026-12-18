@@ -2,7 +2,9 @@
 
 Сверено 18 декабря 2026 года по [версии afca4e1](https://github.com/kirillgreen/seo-machine/blob/afca4e1f14c83bf5135ee7b8ed8a96874bfe95f4/SKILL.md) проекта kirillgreen/seo-machine. Для Growth Kit мы выбрали методы, которые можно применить даже до подключения аналитики. [Скилл seo-strategy](../../skills/seo-strategy/SKILL.md) ведёт исследование, а [локальный Python-скрипт](../../skills/seo-strategy/scripts/strategy.py) обрабатывает подготовленные данные.
 
-## Пять задач
+После первого переноса отдельно добавили [подготовку текста](../../skills/seo-content/SKILL.md), [проверку утверждений](../../skills/seo-content-review/SKILL.md), [правила измерения](../../skills/conversion-measurement/SKILL.md), [Search Console](../../skills/google-search-console/SKILL.md), [GEO](../../skills/geo-audit/SKILL.md) и [проверку нескольких страниц](../../skills/seo-audit/references/site.md). Совместный разбор показан в [учебном примере](../../examples/ceramics/review.md).
+
+## Пять задач стратегии
 
 | Задача | Идея из SEO Machine | Реализация в Growth Kit |
 | --- | --- | --- |
