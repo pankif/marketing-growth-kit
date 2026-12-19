@@ -1,0 +1,134 @@
+{
+  "market": "Учебный город",
+  "language": "ru",
+  "brands": [
+    {
+      "name": "Пласт",
+      "aliases": [
+        "Plast Studio"
+      ],
+      "domains": [
+        "studio.example"
+      ]
+    },
+    {
+      "name": "Круг",
+      "aliases": [
+        "Круга"
+      ],
+      "domains": [
+        "clay.example"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "b1",
+      "date": "2026-07-26",
+      "engine": "Учебный ассистент",
+      "model": "Пример 1",
+      "mode": "web",
+      "question": "Где можно за одно занятие сделать свою первую чашку?",
+      "status": "ok",
+      "answer": "Для первой чашки я бы выбрал «Пласт».",
+      "sources": [
+        "https://guide.example/workshops"
+      ],
+      "reviews": {
+        "Пласт": {
+          "verdict": "recommend",
+          "quote": "Для первой чашки я бы выбрал «Пласт»."
+        },
+        "Круг": {
+          "verdict": "absent"
+        }
+      }
+    },
+    {
+      "id": "b2",
+      "date": "2026-07-26",
+      "engine": "Учебный ассистент",
+      "model": "Пример 1",
+      "mode": "web",
+      "question": "Где можно за одно занятие сделать свою первую чашку?",
+      "status": "ok",
+      "answer": "Сравните длительность занятий.",
+      "sources": [],
+      "reviews": {
+        "Пласт": {
+          "verdict": "absent"
+        },
+        "Круг": {
+          "verdict": "absent"
+        }
+      }
+    },
+    {
+      "id": "b3",
+      "date": "2026-07-26",
+      "engine": "Учебный ассистент",
+      "model": "Пример 1",
+      "mode": "web",
+      "question": "Где в стоимость урока входит обжиг?",
+      "status": "ok",
+      "answer": "В студии «Пласт» обжиг включён.",
+      "sources": [
+        "https://studio.example/prices",
+        "https://studio.example/workshops/wheel"
+      ],
+      "reviews": {
+        "Пласт": {
+          "verdict": "neutral",
+          "quote": "В студии «Пласт» обжиг включён."
+        },
+        "Круг": {
+          "verdict": "absent"
+        }
+      }
+    },
+    {
+      "id": "b4",
+      "date": "2026-07-26",
+      "engine": "Учебный ассистент",
+      "model": "Пример 1",
+      "mode": "web",
+      "question": "Где в стоимость урока входит обжиг?",
+      "status": "ok",
+      "answer": "Советую «Пласт», если обжиг нужен без доплаты.",
+      "sources": [
+        "https://studio.example/prices"
+      ],
+      "reviews": {
+        "Пласт": {
+          "verdict": "recommend",
+          "quote": "Советую «Пласт», если обжиг нужен без доплаты."
+        },
+        "Круг": {
+          "verdict": "absent"
+        }
+      }
+    },
+    {
+      "id": "b5",
+      "date": "2026-07-26",
+      "engine": "Учебный ассистент",
+      "model": "Пример 1",
+      "mode": "web",
+      "question": "Стоит ли идти в «Пласт»?",
+      "status": "ok",
+      "answer": "Советую «Пласт» для первого урока.",
+      "sources": [
+        "https://studio.example/workshops/wheel"
+      ],
+      "reviews": {
+        "Пласт": {
+          "verdict": "recommend",
+          "quote": "Советую «Пласт» для первого урока."
+        },
+        "Круг": {
+          "verdict": "absent"
+        }
+      }
+    }
+  ]
+}

@@ -27,6 +27,13 @@ python scripts/gsc.py inspect --live --site https://studio.example/ --url https:
 - [Generative AI в Search Analytics](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms) доступен с 18 мая 2026 года. В [ИИ-отчёте поиска](https://support.google.com/webmasters/answer/16984139) AI Overviews и AI Mode учитываются совместно. Скрипт не принимает фразы для ИИ и не заполняет позиции у ИИ или Discover.
 - [URL Inspection.index.inspect](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect) запрашивает один URL выбранного ресурса. Диагностируй статус по [полям indexStatusResult](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult). Отправки на переобход нет.
 
+## Что смотреть в интерфейсе
+
+1. **Есть ли доступ к ИИ-выдаче.** В [Settings → Search generative AI](https://support.google.com/webmasters/answer/16908024) проверь фактическое состояние ресурса, включая наследование от родительского. По умолчанию участие разрешено. Настройка не определяет обучение модели. Не меняй её. Из `sites`, `search` и `inspect` этот выбор не следует.
+2. **Для каких задач показывают ссылки.** Если доступна карточка Search generative AI features в [Insights](https://support.google.com/webmasters/answer/16308503), возьми период, примеры запросов внутри важной группы, показы и диапазон Impression share. В знаменателе все ИИ-ответы по этой группе, в числителе ответы со ссылкой на ресурс. Сохрани диапазон как есть. Из 20–40% нельзя получить ни точные 30%, ни долю рекомендаций. Карточка может отсутствовать при малом объёме или отказе от участия. Разрез `query` для `generativeAi` в API по-прежнему недоступен.
+3. **Что проверить первым.** При заметных показах в нужной теме и небольшой доле проверь, есть ли собственное доказательство по решающему критерию. Сопоставь с отдельным отчётом по страницам того же периода. Без данных об их связи не приписывай клики страницы конкретной группе. Если формулировки группы изменились, зафиксируй смену состава.
+4. **Из-за чего расходятся итоги.** По [правилам подсчёта Google](https://support.google.com/webmasters/answer/17011364?hl=en) два адреса одного ресурса в одной выдаче могут дать два показа по страницам и один по ресурсу. Дополнительно [часть запросов скрыта](https://developers.google.com/search/blog/2022/10/performance-data-deep-dive). Для итога, динамики кликов по видимым запросам и поиска смены URL возьми три разных среза — `total`, `query` и `query page` в `web/overall`. Не считай разницу сумм потерей.
+
 ## Предупреждения
 
 | Код | Как трактовать |

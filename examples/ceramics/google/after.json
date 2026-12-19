@@ -1,0 +1,52 @@
+{
+  "service": "search",
+  "source": "file",
+  "rows": [
+    {
+      "dimensions": {
+        "query": "урок на гончарном круге",
+        "page": "https://studio.example/prices"
+      },
+      "clicks": 24,
+      "impressions": 300,
+      "ctr_pct": 8,
+      "position": 3.8
+    },
+    {
+      "dimensions": {
+        "query": "урок на гончарном круге",
+        "page": "https://studio.example/workshops/wheel"
+      },
+      "clicks": 10,
+      "impressions": 250,
+      "ctr_pct": 4,
+      "position": 4.2
+    },
+    {
+      "dimensions": {
+        "query": "занятие по лепке",
+        "page": "https://studio.example/workshops/wheel"
+      },
+      "clicks": 3,
+      "impressions": 50,
+      "ctr_pct": 6,
+      "position": 5.9
+    }
+  ],
+  "aggregation": "byPage",
+  "warnings": [
+    "top_rows_only"
+  ],
+  "request": {
+    "dimensions": [
+      "query",
+      "page"
+    ],
+    "scope": "overall",
+    "type": "web",
+    "startDate": "2026-06-08",
+    "endDate": "2026-06-14"
+  },
+  "metadata": null,
+  "site": "sc-domain:studio.example"
+}

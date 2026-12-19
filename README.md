@@ -8,8 +8,8 @@
 | [`seo-audit`](skills/seo-audit/SKILL.md) | HTML, HTTP, robots.txt, sitemap, отчёты скорости или разрешённый обход своего сайта | Ошибки, непроверенные адреса и порядок исправлений |
 | [`yandex-analytics`](skills/yandex-analytics/SKILL.md) | Ответы Вебмастера, Метрики, Вордстата из файлов или API | Спрос, показы, клики, визиты и конверсия по выбранной цели |
 | [`google-search-console`](skills/google-search-console/SKILL.md) | Сохранённые ответы Google или разрешённое чтение API | Ресурсы, видимость веб-страниц, ИИ-часть и статус URL в индексе |
-| [`geo-audit`](skills/geo-audit/SKILL.md) | Задачи клиентов, вопросы, ответы ассистентов и источники | Доли упоминаний, рекомендаций и ссылок в проверенной выборке |
-| [`seo-strategy`](skills/seo-strategy/SKILL.md) | Задачи клиентов, запросы, выдача, существующие страницы и доступные измерения | Обоснованный план страниц, бриф и гипотезы улучшений |
+| [`geo-audit`](skills/geo-audit/SKILL.md) | Задачи клиентов, вопросы, ответы ассистентов и источники | Доли упоминаний, рекомендаций и ссылок, изменения по каждому вопросу и бренду |
+| [`seo-strategy`](skills/seo-strategy/SKILL.md) | Задачи клиентов, запросы, выдача, текущие страницы и измерения | План страниц, бриф, разбор потерь кликов, выбор площадки и материала для продвижения |
 | [`seo-content`](skills/seo-content/SKILL.md) | Задача, бриф и материалы продукта | Черновик страницы или одного блока и основания для заявлений |
 | [`seo-content-review`](skills/seo-content-review/SKILL.md) | Конкретная версия текста и источники | Вердикт, спорные обещания, точные замены и критерии проверки |
 | [`conversion-measurement`](skills/conversion-measurement/SKILL.md) | Целевые действия, правила бизнеса и доступные показатели | Определения регистраций, активаций, заявок, оплат и границы атрибуции |
@@ -24,6 +24,8 @@
 | [`geo.py`](skills/geo-audit/scripts/geo.py) | Локальная выборка ответов с разметкой | Отдельный расчёт по каждому бренду, системе, модели, дате, режиму и подсказке |
 | [`yandex.py`](skills/yandex-analytics/scripts/yandex.py) | Файл JSON или явный запрос к API | Показатели по дням, страницам, источникам или фразам в зависимости от отчёта |
 | [`strategy.py`](skills/seo-strategy/scripts/strategy.py) | Фразы, размеченное исследование или результаты `yandex.py` | Объединение фраз, порядок действий по страницам и сравнение периодов |
+| [`compare_search.py`](skills/seo-strategy/scripts/compare_search.py) | Два результата `gsc.py search` либо два результата `yandex.py webmaster` | Где изменились клики, показы и CTR. Для пар «запрос — URL» Google видна смена ведущей страницы |
+| [`compare_geo.py`](skills/geo-audit/scripts/compare_geo.py) | Два исходных файла с ответами и разметкой для `geo.py` | Кого стали чаще или реже советовать, в каких вопросах и со ссылками на какие сайты |
 
 ## Попробовать за минуту
 
@@ -36,6 +38,22 @@ python skills/seo-audit/scripts/audit_html.py examples/ceramics/workshop.html --
 В конце JSON будет `"flags": ["noindex:googlebot"]`. В учебной странице запрет для Googlebot действует одновременно с общим разрешением. [Разбор примера](examples/ceramics/README.md) показывает, как перепроверить вывод и связать его с целью мастерской.
 
 Для своей страницы замените файл и URL. Используйте адрес после редиректов. Из URL скрипт вычисляет абсолютные адреса ссылок. Сетевых запросов он не делает, JavaScript не исполняет.
+
+## Сравнить два отчёта
+
+В [учебном разборе](examples/ceramics/comparison.md) мастерская выясняет, куда ушли клики и какие ответы ИИ изменились. Все данные вымышлены. Запускайте команды из корня проекта.
+
+```sh
+python skills/seo-strategy/scripts/compare_search.py --previous examples/ceramics/google/before.json --current examples/ceramics/google/after.json --same-segment
+python skills/seo-strategy/scripts/compare_search.py --previous examples/ceramics/strategy/previous.json --current examples/ceramics/strategy/current.json --same-segment
+python skills/geo-audit/scripts/compare_geo.py --previous examples/ceramics/geo/before.json --current examples/ceramics/geo/after.json
+```
+
+- **Google.** Страница занятия потеряла 10 кликов, страница цен прибавила 16 по той же фразе. До объединения адресов стоит проверить, где людям удобнее записаться.
+- **Яндекс.** Клики упали с 40 до 25 при прежней доле кликов. Начните со спроса и показов. Для собственных файлов используйте `--same-segment` только после [проверки сопоставимости](skills/seo-strategy/references/compare.md).
+- **Ответы ИИ.** Без подсказки бренда средняя доля рекомендаций осталась 50%. По одному вопросу стало на один совет больше, по другому на один меньше. [Как сравнивать вопросы и источники](skills/geo-audit/references/comparison.md).
+
+Для [плана продвижения](skills/seo-strategy/references/promotion.md) достаточно описания клиента и полезного материала. Агент поможет выбрать одну площадку, подготовить черновик и определить, по какому результату решать, стоит ли продолжать. Публикация остаётся у владельца.
 
 ## Почему страницу не находят и что можно измерить
 
@@ -90,6 +108,8 @@ python skills/yandex-analytics/scripts/yandex.py webmaster --input examples/cera
 
 > Используй `$seo-strategy` и `$yandex-analytics` на локальных материалах `examples/ceramics/`. Есть время только на одну страницу. Что выбрать и как это проверить? Объясни, отчего могли снизиться клики из Яндекса и что известно об оплате.
 
+> С `$seo-strategy` и `$geo-audit` сравни отчёты before.json и after.json из каталогов `examples/ceramics/google` и `examples/ceramics/geo`. Условия в каждой паре сопоставимы. Объясни, кто потерял клики и по каким вопросам изменились рекомендации. Предложи одну проверку на странице и один способ рассказать об уроке новичкам. Ничего не публикуй.
+
 > По `examples/ceramics/workshop.html` с помощью `$seo-content` подготовь блок перед выбором времени. Затем с `$seo-content-review` проверь цену, размер группы и срок получения чашки. Перечисли, что пока нельзя обещать посетителю.
 
 > Используй `$conversion-measurement`. Посетитель перешёл из поиска на занятие, затем на поддомен записи. У нас есть число кликов по кнопке и общая сумма оплат. Какую конверсию можно честно посчитать и каких данных не хватает?
@@ -118,6 +138,7 @@ flowchart LR
 
 ## Исследование и проверки
 
+- [Ещё 14 репозиториев и 8 плагинов. Какие методы применили и какие не прошли проверку](docs/research/seo-geo-promotion.md)
 - [Сравнение 16 решений и обоснование выбора](docs/research/landscape.md)
 - [Что измеряют Яндекс, Google, Bing и системы веб-аналитики](docs/research/search-data.md)
 - [Какие методы перенесли из SEO Machine и когда полезен полный процесс](docs/research/seo-machine.md)

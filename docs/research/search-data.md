@@ -2,6 +2,8 @@
 
 Документация проверена 12 декабря 2026 года. Для каждого рынка выберите поисковики и системы аналитики, которыми пользуется проект. Ведите раздельно спрос, видимость сайта, клики, визиты и целевые действия.
 
+Дополнение от 19 декабря 2026 года. [Обзор новых методов](seo-geo-promotion.md) и [пример сравнения двух периодов](../../examples/ceramics/comparison.md) описывают работу с готовыми отчётами без подключения к сервисам.
+
 Для практической проверки в наборе есть [чтение Search Console](../../skills/google-search-console/SKILL.md), [отчёты Яндекса](../../skills/yandex-analytics/SKILL.md), [разбор ответов ИИ](../../skills/geo-audit/SKILL.md) и [правила измерения конверсии](../../skills/conversion-measurement/SKILL.md). [Пример мастерской](../../examples/ceramics/review.md) показывает, как различать видимость, клики и результат для бизнеса.
 
 ## Первая проверка без API и MCP
@@ -34,7 +36,9 @@
 | [Алиса AI в Яндекс Вебмастере](https://yandex.ru/support/webmaster/ru/service/alice-answers?lang=ru) | Share of Voice показывает долю запросов с упоминанием сайта среди запросов с ответом Алисы в выборке. Яндекс отбирает запросы, по которым сайт уже высоко в поиске. Примеры запросов выборочные. Распространять эту долю на весь рынок нельзя. |
 | [ИИ-отчёт Google Search](https://support.google.com/webmasters/answer/16984139) | AI Overviews и AI Mode учитываются вместе. Доступны показы ссылок, клики и CTR по странице, стране, устройству и дате. Приложение Gemini сюда не входит. При малом числе показов отчёт может отсутствовать. При экспорте знаки отсутствующих значений могут превратиться в нули. |
 | [Google Search Analytics API](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms) | Параметр `scope=generativeAi` позволяет получить данные с 18 мая 2026 года для `web`, `webMultimodal` и `discover`. Запросы и позиции отсутствуют. [Общий итог](https://developers.google.com/webmaster-tools/v1/searchanalytics/query) уже включает показатели ИИ. Не прибавляйте их повторно. |
+| [Google Search Console Insights](https://support.google.com/webmasters/answer/16308503) | В отдельной карточке могут быть группы запросов, показы и диапазон доли ИИ-ответов со ссылкой на ресурс. Сверьте [состояние участия сайта](https://support.google.com/webmasters/answer/16908024). API поисковой статистики этот разрез по фразам ИИ не выдаёт. |
 | [Bing Webmaster Tools, AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) | Цитирования страниц в Copilot, сводках Bing и части партнёрских сервисов показывают частоту ссылок на источник. По ним нельзя определить позицию или число переходов. Grounding queries — выборка поисковых фраз самой системы. |
+| [Bing Citation Share](https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/) | В знаменателе все цитаты по конкретному вспомогательному поисковому запросу, в числителе цитаты сайта. Бренд могут цитировать и без рекомендации. |
 | [Роботы OpenAI](https://developers.openai.com/api/docs/bots) | `OAI-SearchBot` обслуживает поиск ChatGPT, `GPTBot` связан с обучением моделей. Настройки независимы. Обход страницы не доказывает её цитирование или визит человека. |
 
 **Переходы из ChatGPT.** В [Метрике](https://www.yandex.ru/support/metrica/ru/general/sources-tracking.html) ищите источник `chatgpt.com` по метке первого просмотра или рефереру. Без этих признаков переход может попасть в прямые заходы. В [GA4](https://support.google.com/analytics/answer/9756891) сегментируйте канал AI Assistant по источнику. Переходы из AI Overviews и AI Mode относятся к Organic Search.

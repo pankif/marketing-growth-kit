@@ -1,0 +1,30 @@
+{
+  "service": "webmaster",
+  "source": "file",
+  "total_rows": 1,
+  "partial": false,
+  "rows": [
+    {
+      "type": "URL",
+      "value": "https://studio.example/workshops/wheel",
+      "related": {
+        "type": "QUERY",
+        "value": "мастер класс на гончарном круге"
+      },
+      "days": {
+        "2026-03-10": {
+          "impressions": 300,
+          "clicks": 15,
+          "position": 4.7,
+          "ctr_pct": 5
+        },
+        "2026-03-11": {
+          "impressions": 100,
+          "clicks": 10,
+          "position": 4.2,
+          "ctr_pct": 10
+        }
+      }
+    }
+  ]
+}
