@@ -11,6 +11,12 @@ import re
 import sys
 from urllib.parse import quote, urlencode
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from wordstat_keys import credentials
+finally:
+    sys.path.pop(0)
+
 
 def array(value):
     if not isinstance(value, list):
@@ -154,9 +160,10 @@ def setting(key):
     return value
 
 
-def fetch(service, path, payload=None):
+def fetch(service, path, payload=None, *, api_key=None):
     host, scheme, token_key = SERVICES[service]
-    headers = {"Authorization": f"{scheme} {setting(token_key)}", "Accept": "application/json"}
+    token = api_key if api_key is not None else setting(token_key)
+    headers = {"Authorization": f"{scheme} {token}", "Accept": "application/json"}
     body = None
     if payload is not None:
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -168,7 +175,13 @@ def fetch(service, path, payload=None):
         response = connection.getresponse()
         if response.status != 200:
             raise RuntimeError(f"{service}: HTTP {response.status}")
-        return json.loads(response.read())
+        data = json.loads(response.read())
+        if service == "wordstat":
+            # A reflected header or request body must never become part of a raw export.
+            encoded = json.dumps(data, ensure_ascii=False)
+            if token in encoded or payload["folderId"] in encoded:
+                raise RuntimeError("Wordstat returned credential data. Response discarded.")
+        return data
     finally:
         connection.close()
 
@@ -231,14 +244,15 @@ def live_report(args):
             raise RuntimeError("Expected --phrase (1 to 400 characters)")
         if not 1 <= args.limit <= 2000 or (args.region is not None and args.region < 1):
             raise RuntimeError("Expected --limit 1..2000 and a positive region ID")
+        folder_id, key = credentials()
         body = {
-            "folderId": setting("YANDEX_FOLDER_ID"),
+            "folderId": folder_id,
             "phrase": args.phrase, "numPhrases": args.limit,
             "devices": ["DEVICE_" + args.device.upper()],
         }
         if args.region:
             body["regions"] = [str(args.region)]
-        return fetch("wordstat", "/v2/wordstat/topRequests", body)
+        return fetch("wordstat", "/v2/wordstat/topRequests", body, api_key=key)
     raise RuntimeError("Live request is not configured")
 
 

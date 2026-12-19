@@ -52,7 +52,7 @@ class YandexTest(unittest.TestCase):
             path = Path(work) / "учебный ответ.json"
             path.write_text(json.dumps(document, ensure_ascii=False), encoding="utf-8-sig")
             return subprocess.run(
-                [sys.executable, "-I", "-S", "-X", "utf8", str(SCRIPT), service,
+                [sys.executable, "-I", "-S", "-B", "-X", "utf8", str(SCRIPT), service,
                  "--input", str(path), *extra],
                 cwd=work, capture_output=True, encoding="utf-8", timeout=10,
             )
@@ -153,6 +153,22 @@ class YandexTest(unittest.TestCase):
                 self.assertIsNone(self.request(["wordstat", "--live", "--phrase", "ceramics"], env=env))
                 self.assertIn("requires --allow-paid", self.error)
                 self.https.assert_not_called()
+
+    def test_single_phrase_can_use_the_native_pair_only_after_spend_approval(self):
+        vault = json.dumps(["demo-folder", "example-secret"]).encode()
+        with (
+            patch.object(sys, "platform", "win32"),
+            patch("wordstat_keys.windows", return_value=vault) as native,
+        ):
+            self.assertIsNone(self.request(["wordstat", "--live", "--phrase", "студия"], env={}))
+            native.assert_not_called()
+            self.https.assert_not_called()
+            result = self.request(["wordstat", "--live", "--allow-paid", "--phrase", "студия"],
+                                  [{"totalCount": "4"}], env={})
+            self.assertEqual(result["total_count"], 4)
+            self.assertEqual(self.calls[0].kwargs["headers"]["Authorization"], "Api-Key example-secret")
+            self.assertEqual(json.loads(self.calls[0].kwargs["body"])["folderId"], "demo-folder")
+            self.assertNotIn("example-secret", json.dumps(result))
 
     def test_paid_mode_has_one_gettop_request_and_a_separate_key(self):
         report = self.request(
