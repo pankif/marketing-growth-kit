@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | `sites`, `webmaster` | `YANDEX_WEBMASTER_TOKEN` | Отдельный [OAuth-токен Вебмастера](https://yandex.ru/dev/webmaster/doc/ru/tasks/how-to-get-oauth) для пользователя с уже подтверждёнными правами на сайт |
 | `counters`, `goals`, `metrika` | `YANDEX_METRIKA_TOKEN` | Отдельный [OAuth-токен Метрики](https://yandex.ru/dev/metrika/ru/intro/quick-start) с доступом `metrika:read` к нужному счётчику |
-| `wordstat` | `YANDEX_SEARCH_API_KEY` и `YANDEX_FOLDER_ID` | [Ключ Yandex Search API и ID каталога](https://aistudio.yandex.ru/ru/docs/search-api/operations/wordstat-gettop). Роль сервисного аккаунта `search-api.webSearch.user`, область действия ключа `yc.search-api.execute` |
+| `wordstat` | [Системное хранилище](wordstat-access.md) либо `YANDEX_SEARCH_API_KEY` и `YANDEX_FOLDER_ID` | [Ключ Yandex Search API и ID каталога](https://aistudio.yandex.ru/ru/docs/search-api/operations/wordstat-gettop). Роль сервисного аккаунта `search-api.webSearch.user`, область действия ключа `yc.search-api.execute` |
 
 Задавайте только нужные переменные окружения, без префиксов `OAuth` и `Api-Key`. Скрипт сам формирует заголовок для соответствующего сервиса. Не передавайте ключи в аргументах команд, сообщениях, файлах проекта и журналах. Скрипт не выдаёт права, не подтверждает сайты, не меняет счётчики или цели. Объём прав самих учётных данных определяет их владелец. В инструкции Яндекса по созданию приложения Вебмастера указаны `webmaster:hostinfo` и `webmaster:verify`. Скрипт использует только методы чтения.
 
@@ -48,6 +48,8 @@ python scripts/yandex.py metrika --live --counter-id 123 --date-from 2026-03-10 
 Без `--goal-id` запрашиваются только визиты. С ним добавляются визиты, в которых выполнена указанная цель. Например, `ym:s:goal25visits` учитывает визит один раз, даже если цель № 25 сработала дважды. При нуле визитов конверсия равна `null`. Проверьте [долю данных](https://yandex.ru/dev/metrika/ru/stat/sampling), даже если запрошена полная точность. Параметры страницы по умолчанию `--offset 1` и `--limit 100`, максимум 100 000 строк. В соседних страницах итог `totals` может повторяться, не складывайте его.
 
 ## Вордстат
+
+Для списка фраз используйте [массовый сбор и сезонность](wordstat.md). Для обоих способов подходит один [мастер подключения](wordstat-access.md). Ниже описан прежний одиночный запрос. Пакетный бюджет на него не распространяется.
 
 Используется [GetTop](https://aistudio.yandex.ru/ru/docs/search-api/api-ref/Wordstat/getTop) из Yandex Search API. Один запуск с двумя флагами разрешает одну попытку платного POST. До запуска согласуйте фразу, регион, устройства и расход по [действующему тарифу](https://aistudio.yandex.ru/ru/docs/search-api/pricing). Ввод примера ниже с действующим ключом может привести к списанию.
 

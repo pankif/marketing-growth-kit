@@ -6,6 +6,8 @@
 
 ## Сбор фраз
 
+Если уже получен пакетный отчёт `wordstat.py report` из `yandex-analytics`, используй его `queries` напрямую в исследовании. Перенеси `reports` и условия отбора в материалы исследования, добавь `intent` сам по [задаче читателя](research.md#поиск-и-группировка). Сезонность относится к исходной фразе с номером `report`. Уточнения и ассоциации не наследуют её автоматически. Ни пакетный отчёт, ни его `batch.json` не являются входом для `collect`.
+
 ```sh
 python scripts/strategy.py collect --seed "занятие по керамике" --seed "сколько стоит обжиг"
 python scripts/strategy.py collect wordstat.normalized.json queries.normalized.json --seed "цена занятия"

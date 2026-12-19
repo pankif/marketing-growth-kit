@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | Собрать описание продукта и цели | [`$project-setup`](../skills/project-setup/SKILL.md) | Условия предложения, аудиторию и доступные материалы |
 | Найти препятствия на странице или сайте | [`$seo-audit`](../skills/seo-audit/SKILL.md) | Адрес и HTML, при наличии HTTP-ответы, карту сайта и отчёты скорости |
-| Разобрать спрос, показы, визиты и цели Яндекса | [`$yandex-analytics`](../skills/yandex-analytics/SKILL.md) | Ответы Вордстата, Вебмастера или Метрики с параметрами запроса |
+| Оценить спрос и сезонность, разобрать показы, визиты и цели Яндекса | [`$yandex-analytics`](../skills/yandex-analytics/SKILL.md) | Список фраз и бюджет или ответы Вордстата, Вебмастера, Метрики |
 | Проверить видимость в Google и статус конкретного URL | [`$google-search-console`](../skills/google-search-console/SKILL.md) | Исходный ответ Search Console, ресурс, вид отчёта, даты и группировку |
 | Узнать, кого советует ИИ и на кого ссылается | [`$geo-audit`](../skills/geo-audit/SKILL.md) | Задачи клиентов или сохранённые вопросы, ответы, источники и условия получения |
 | Выбрать тему, обновить страницу или найти место для публикации | [`$seo-strategy`](../skills/seo-strategy/SKILL.md) | Потребности клиентов, страницы, поисковые запросы и доступные отчёты |
@@ -67,6 +67,17 @@ python skills/yandex-analytics/scripts/yandex.py wordstat --input examples/ceram
 - [В примере Google](../examples/ceramics/review.md) из 35 кликов 4 пришлись на ИИ-часть. Они уже учтены в общем итоге. Состояние индекса зафиксировано позже.
 - [В примере Яндекса](../examples/ceramics/yandex/README.md) в 3 из 20 визитов на страницу занятия сработала цель «клик по расписанию». Получилось 15%. Оплаты по этому отчёту неизвестны.
 
+### Подобрать фразы и оценить сезонность
+
+[`wordstat.py`](../skills/yandex-analytics/scripts/wordstat.py) готовит смету `plan` по файлу UTF-8 и объединяет результаты через `report`. В обоих случаях Яндекс не вызывается.
+
+```sh
+python skills/yandex-analytics/scripts/wordstat.py plan examples/ceramics/yandex/wordstat-batch/phrases.txt --years 2 --budget-rub 0.10
+python skills/yandex-analytics/scripts/wordstat.py report examples/ceramics/yandex/wordstat-batch
+```
+
+В [учебном разборе](../examples/ceramics/yandex/README.md#список-фраз-и-сезонность) две фразы с историей стоят по смете 0,08 ₽. Из сохранённых ответов получаются десять уникальных фраз. Смысловые группы формирует агент. [Бюджет, платный запуск, сохранение и пересчёт](../skills/yandex-analytics/references/wordstat.md).
+
 ### Сравнить два периода поиска
 
 [`compare_search.py`](../skills/seo-strategy/scripts/compare_search.py) принимает два **результата обработки** одного сервиса — `gsc.py search` либо `yandex.py webmaster`. Ниже они уже готовы. Для своих данных передавайте `--same-segment` только после [проверки сопоставимости](../skills/seo-strategy/references/compare.md).
@@ -105,7 +116,7 @@ python skills/seo-strategy/scripts/strategy.py improve examples/ceramics/strateg
 
 - [Обход своего сайта](../skills/seo-audit/references/site.md) включается явно через `--live URL`. Согласуйте верхнюю границу от 1 до 50 страниц одного HTTPS-хоста. По умолчанию 10. Дополнительно читаются robots.txt и не более одной карты.
 - [Google Search Console](../skills/google-search-console/references/api.md) требует для чтения API явный `--live` и OAuth-токен из `GSC_ACCESS_TOKEN`. Поддерживаются список ресурсов, поисковые показатели и проверка адреса в индексе.
-- [Яндекс](../skills/yandex-analytics/references/api.md) использует `--live` и отдельные учётные данные из окружения для каждого сервиса. Платный GetTop Вордстата дополнительно требует `--allow-paid` и явного согласования фразы и параметров.
+- [Яндекс](../skills/yandex-analytics/references/api.md) использует `--live` и отдельный доступ для каждого сервиса. Для Вордстата есть [мастер подключения Windows и macOS](../skills/yandex-analytics/references/wordstat-access.md). Платный одиночный GetTop требует `--allow-paid`, а пакетный `run` — `--allow-paid` с кодом согласованной сметы и лимитом на один запуск.
 
 Не помещайте ключи в запрос агенту, командную строку или файлы репозитория. В результатах могут быть частные запросы и параметры ссылок. Перед передачей отчёта проверьте содержимое.
 
